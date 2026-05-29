@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="An easy way to communicate with your fellow students and staff. Book meetings and engage in a simple way with our meeting booking tools.">
+    <meta name="keywords" content="Tutr, Tutor, Student, Meetings">
+    <title>Tutr</title>
+    <link rel="stylesheet" href="style/main.css">
+    <script type="module" src="/assessment-2-multi-device-application/multi-device-app/index.js"></script>
+    <script src="main.js" defer></script>
+</head>
+
+<body>
+    <section id="backdrop"></section>
+
+    <section id="meeting-info-widget" class="overlay-widget shadow">
+        <section id="meeting-users-widget">
+            <img src="assets/man.webp" alt="">
+            <img src="assets/meeting.svg" alt="">
+            <img src="assets/man.webp" alt="">
+            <h1>Meeting with, User Name</h1>
+        </section>
+        <hr>
+        <section id="meeting-options-widget">
+            <section>
+                <h2>Meeting Details</h2>
+                <p>01-01-2025 at 09:00</p>
+                <p class="quote">"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                    incididunt ut labore et dolore magna aliqua."</p>
+            </section>
+            <section>
+                <button type="button" class="light-button">Contact</button>
+                <button type="button" class="heavy-button" id="cancel-meeting">Cancel</button>
+            </section>
+        </section>
+        <button type="button" class="close-widget" onclick="closeWidget(this)">
+            <img src="assets/cross.svg" alt="">
+        </button>
+    </section>
+
+    <section id="user-info-widget" class="overlay-widget shadow">
+        <section id="user-card-widget">
+            <img src="assets/man.webp" alt="">
+            <h2>Hi! I'm,<br>User Name</h2>
+            <section class="user-filters">
+
+            </section>
+        </section>
+        <hr>
+        <form id="booking-form">
+            <h3>Make a booking.</h3>
+            <label for="datetime">Date/Time</label>
+            <input type="datetime-local" min="T08:00" max="T18:00" step="1800" name="booking-datetime" id="datetime"
+                required>
+            <label for="description">Description</label>
+            <textarea name="booking-description" id="description" placeholder="Summarize the purpose of the meeting ..."
+                required></textarea>
+            <p id="incorrect-booking">Availability clashes have occured.</p>
+            <button type="submit" id="booking-submit" class="heavy-button">Make Booking</button>
+        </form>
+        <button type="button" class="close-widget" onclick="closeWidget(this)">
+            <img src="assets/cross.svg" alt="">
+        </button>
+    </section>
+
+    <section id="register" class="overlay-widget shadow">
+        <h1>Sign Up</h1>
+        <section class="staff-student">
+            <button type="button" class="selected-button" id="staff-button-register">Staff</button>
+            <button type="button" class="unselected-button" id="student-button-register">Student</button>
+        </section>
+        <form id="register-form">
+            <label for="ID">Your ID</label>
+            <input type="number" name="user-ID" id="ID" placeholder="ID ...">
+            <label for="name">Full Name</label>
+            <input type="text" name="user-name" id="name" placeholder="Full Name ...">
+            <label for="email">Email Address</label>
+            <input type="email" name="user-email" id="register-email" placeholder="e.g. user@email.co.uk ...">
+            <label for="password">Password</label>
+            <input type="password" name="user-password" id="register-password" placeholder="Password ...">
+            <p id="incorrect-register">Email/Password incorrect.</p>
+            <button type="submit" id="register-submit">Submit</button>
+        </form>
+        <button type="button" class="close-widget" onclick="closeWidget(this)">
+            <img src="assets/cross.svg" alt="">
+        </button>
+    </section>
+
+    <section id="login" class="overlay-widget shadow">
+        <h1>Login</h1>
+        <section class="staff-student">
+            <button type="button" class="selected-button" id="staff-button-login">Staff</button>
+            <button type="button" class="unselected-button" id="student-button-login">Student</button>
+        </section>
+        <form id="login-form">
+            <label for="email">Email Address</label>
+            <input type="email" name="user-email" id="login-email" placeholder="e.g. user@email.co.uk ...">
+            <label for="password">Password</label>
+            <input type="password" name="user-password" id="login-password" placeholder="Password ...">
+            <p id="incorrect-login">Email/Password incorrect.</p>
+            <button type="submit" id="login-submit">Submit</button>
+        </form>
+        <button type="button" class="close-widget" onclick="closeWidget(this)">
+            <img src="assets/cross.svg" alt="">
+        </button>
+    </section>
+
+    <header class="shadow">
+        <h1>Tutr</h1>
+        <nav>
+            <button type="button" onclick="openLogin()">Log In</button>
+            <button type="button" onclick="openRegister()">Sign Up</button>
+            <button type="button">Book</button>
+            <button type="button" onclick="logOut()">Log Out</button>
+        </nav>
+    </header>
+    <main>
+        <section id="my-bookings" class="main-widget shadow">
+            <h2>Upcoming Meetings</h2>
+            <p id="no-bookings">No Bookings.</p>
+        </section>
+        <section id="get-started" class="main-widget shadow">
+            <img src="assets/calendar.svg" alt="">
+            <h1>Need to book a tutorial?</h1>
+            <section>
+                <button class="heavy-button" type="button" onclick="openLogin()">Log In</button>
+                <button class="light-button" type="button" onclick="openRegister()">Sign Up</button>
+            </section>
+        </section>
+
+        <section class="users" id="users">
+            <section class="users-heading">
+                <h1>Tutors & Students</h1>
+                <form class="filters">
+                    <select name="filter-role" id="filter-role" title="Role">
+                        <option value="any">-- Student/Staff --</option>
+                        <option value="Student">Students</option>
+                        <option value="Staff">Staff</option>
+                    </select>
+                    <select name="school" id="school" title="school">
+                        <option value="any">-- School --</option>
+                        <option value="School 1">School 1</option>
+                        <option value="School 2">School 2</option>
+                        <option value="School 3">School 3</option>
+                    </select>
+                    <select name="subject" id="subject" title="subject">
+                        <option value="any">-- Subject --</option>
+                        <option value="Subject 1">Subject 1</option>
+                        <option value="Subject 2">Subject 2</option>
+                        <option value="Subject 3">Subject 3</option>
+                    </select>
+                </form>
+            </section>
+            <p id="no-users">Log in to see users.</p>
+            <section class="user-list">
+
+            </section>
+        </section>
+    </main>
+    <footer>
+
+    </footer>
+</body>
+
+</html>

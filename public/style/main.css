@@ -1,0 +1,564 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Original palette: https://coolors.co/palette/000000-14213d-fca311-e5e5e5-ffffff */
+    /* New palette: https://coolors.co/palette/000000-2653b5-fca311-e5e5e5-ffffff */
+    --smallSpacing: 16px;
+    --largeSpacing: 32px;
+    --primaryColour: #000000;
+    --secondaryColour: #2653b5;
+    --thirdColour: #FCA311;
+    --fourthColour: #E5E5E5;
+    --fifthColour: #FFFFFF;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+html {
+    background-color: var(--fourthColour);
+}
+
+body {
+    width: 100%;
+}
+
+header {
+    position: fixed;
+    width: 100%;
+    z-index: 0;
+    top: 0;
+}
+
+h1 {
+    font-size: 2em;
+}
+
+.shadow {
+    box-shadow: 0px 2px 8px -2px rgba(0, 0, 0, 0.15);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--smallSpacing);
+    align-items: center;
+    background-color: var(--secondaryColour);
+    color: var(--fifthColour);
+}
+
+nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--smallSpacing);
+}
+
+nav button:nth-child(3),
+nav button:nth-child(4) {
+    display: none
+}
+
+button {
+    padding: var(--smallSpacing);
+    border: none;
+    border-radius: var(--smallSpacing);
+    font-size: 1em;
+}
+
+button:hover {
+    cursor: pointer;
+}
+
+main {
+    width: auto;
+    padding-top: 82px;
+    margin: var(--smallSpacing);
+    margin-top: 0;
+}
+
+.main-widget {
+    display: flex;
+    height: 300px;
+    flex-direction: column;
+    justify-content: center;
+    margin: var(--smallSpacing) 0;
+    text-align: center;
+    background-color: var(--fifthColour);
+    padding: var(--smallSpacing);
+    align-items: center;
+}
+
+#get-started section {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--smallSpacing);
+    margin-top: var(--smallSpacing);
+
+}
+
+#get-started img {
+    width: 80px;
+    height: 80px;
+}
+
+#my-bookings {
+    display: none;
+    gap: var(--smallSpacing);
+    background-color: var(--fifthColour);
+}
+
+#upcoming-meeting {
+    display: grid;
+    text-align: left;
+    border: var(--fourthColour) solid 5px;
+    align-items: center;
+    padding: var(--smallSpacing);
+    gap: var(--smallSpacing);
+    grid-template-columns: 1fr 2fr;
+    width: 296px;
+}
+
+#upcoming-meeting img {
+    width: 100%;
+    border-radius: 100%;
+}
+
+.heavy-button {
+    background-color: var(--thirdColour);
+    color: var(--fifthColour);
+}
+
+.light-button {
+    border: solid var(--thirdColour) 3px;
+    background: none;
+    color: var(--thirdColour);
+}
+
+.user-list {
+    display: grid;
+    gap: var(--smallSpacing);
+    grid-template-rows: repeat(auto, auto);
+    margin: 0 auto;
+}
+
+.user-list,
+.filters {
+    max-width: 328px;
+}
+
+.users-heading {
+    background-color: var(--secondaryColour);
+    color: var(--fifthColour);
+    text-align: center;
+    padding: var(--smallSpacing);
+    margin: var(--smallSpacing) 0;
+}
+
+.user-card {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--fifthColour);
+    padding: var(--smallSpacing);
+}
+
+.user-card img {
+    margin-bottom: var(--smallSpacing);
+    width: 100%;
+}
+
+.user-info {
+    display: grid;
+    grid-template-rows: repeat(2, min-content);
+    height: 100%;
+}
+
+.user-info h2 {
+    margin-bottom: 5px;
+}
+
+.filters {
+    width: 100%;
+    display: grid;
+    grid-template-rows: repeat(3, 1fr);
+    gap: var(--smallSpacing);
+    margin: 0 auto;
+    margin-top: var(--smallSpacing);
+}
+
+.filters select {
+    padding: 10px;
+    border: none;
+    font-size: 1em;
+}
+
+#no-users {
+    text-align: center;
+    margin: var(--largeSpacing);
+    font-style: italic;
+    color: gray;
+}
+
+.user-filters {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+
+.user-filters p {
+    background-color: var(--fourthColour);
+    width: fit-content;
+    height: min-content;
+    padding: 5px;
+    margin: 0 8px 8px 0;
+    border-radius: 5px;
+    font-size: 0.8em;
+}
+
+.user-filters p:nth-child(1) {
+    background-color: gray;
+    color: white;
+}
+
+.user-filters p:nth-child(even) {
+    background-color: var(--fourthColour);
+}
+
+#backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+    display: none;
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+}
+
+#login,
+#register {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 328px;
+    padding: 40px;
+}
+
+.overlay-widget {
+    background-color: var(--fifthColour);
+    border-radius: var(--smallSpacing);
+    padding: var(--smallSpacing);
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 328px;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+
+#user-info-widget {
+    display: none;
+    flex-direction: column;
+    gap: var(--smallSpacing);
+    position: fixed;
+    background-color: var(--fourthColour);
+}
+
+#booking-form {
+    padding: var(--smallSpacing);
+    background-color: var(--fifthColour);
+    border-radius: var(--smallSpacing);
+}
+
+#datetime {
+    box-sizing: content-box;
+    max-width: 228px;
+}
+
+#user-card-widget {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    grid-template-rows: repeat(2, auto);
+    gap: var(--smallSpacing);
+    padding: var(--smallSpacing);
+    background-color: var(--fifthColour);
+    border-radius: var(--smallSpacing);
+}
+
+#user-card-widget h2 {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+    height: min-content;
+    margin: auto 0;
+}
+
+#user-card-widget section {
+    grid-column: 1 / 3;
+    grid-row: 2 / 3;
+}
+
+#user-card-widget img {
+    border-radius: 100%;
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+    width: 100px;
+    height: 100%;
+    height: auto;
+}
+
+#description {
+    resize: none;
+}
+
+.overlay-widget form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#incorrect-login,
+#incorrect-register,
+#incorrect-booking {
+    color: red;
+    font-style: italic;
+    display: none;
+    font-size: 0.6em;
+    text-align: center;
+}
+
+form input,
+textarea {
+    padding: var(--smallSpacing);
+}
+
+.staff-student {
+    display: grid;
+    margin: var(--smallSpacing);
+    grid-template-columns: repeat(2, 1fr);
+    background-color: var(--fourthColour);
+    border-radius: var(--smallSpacing);
+}
+
+.unselected-button {
+    background-color: var(--fourthColour);
+}
+
+.selected-button {
+    background-color: var(--thirdColour);
+    color: var(--fifthColour);
+}
+
+.close-widget {
+    position: absolute;
+    border-radius: 100%;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    right: 20px;
+    top: 20px;
+}
+
+.close-widget img {
+    width: 100%;
+    height: 100%;
+    padding: 5px;
+    margin: auto 0;
+}
+
+#meeting-info-widget {
+    display: none;
+    background-color: var(--fourthColour);
+    gap: var(--smallSpacing);
+}
+
+#meeting-users-widget {
+    display: grid;
+    grid-template-columns: 1fr 50px 1fr;
+    grid-template-rows: 1fr min-content;
+    row-gap: var(--smallSpacing);
+    align-items: center;
+    background-color: var(--fifthColour);
+    padding: var(--smallSpacing);
+    border-radius: var(--smallSpacing);
+}
+
+#meeting-info-widget img:nth-child(1) {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+    border-radius: 100%;
+}
+
+#meeting-info-widget img:nth-child(2) {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+}
+
+#meeting-info-widget img:nth-child(3) {
+    grid-column: 3 / 4;
+    grid-row: 1 / 2;
+    border-radius: 100%;
+}
+
+#meeting-info-widget img {
+    width: 100%;
+}
+
+#meeting-info-widget h1 {
+    grid-column: 1 / 4;
+    grid-row: 2 / 3;
+    text-align: center;
+}
+
+#meeting-options-widget {
+    display: grid;
+    background-color: var(--fifthColour);
+    border-radius: var(--smallSpacing);
+    padding: var(--smallSpacing);
+    gap: var(--smallSpacing);
+}
+
+#meeting-options-widget section:nth-child(2) {
+    display: flex;
+    gap: var(--smallSpacing);
+}
+
+#meeting-options-widget button {
+    width: 50%;
+}
+
+.quote {
+    padding: var(--smallSpacing) 0;
+    font-style: italic;
+}
+
+@media screen and (min-width: 720px) {
+    .user-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .user-list,
+    .filters {
+        max-width: 688px;
+    }
+
+    .filters {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: none;
+    }
+
+    #user-card-widget {
+        grid-template-columns: 160px 1fr 1fr;
+        grid-template-rows: repeat(2, auto);
+    }
+
+    #user-info-widget,
+    #meeting-info-widget {
+        width: 688px;
+    }
+
+    #meeting-users-widget {
+        padding: var(--largeSpacing) 196px;
+    }
+
+    #meeting-options-widget {
+        padding: var(--largeSpacing);
+    }
+
+    #meeting-options-widget section:nth-child(2) {
+        display: flex;
+        gap: var(--largeSpacing);
+    }
+
+    #user-card-widget h2 {
+        grid-column: 2 / 4;
+        grid-row: 1 / 2;
+        height: min-content;
+        margin: auto 0 0 0;
+    }
+
+    #user-card-widget section {
+        grid-column: 2 / 4;
+        grid-row: 2 / 3;
+        align-content: flex-start;
+    }
+
+    .user-filters {
+        gap: 0;
+    }
+
+    #user-card-widget img {
+        border-radius: 100%;
+        grid-column: 1 / 2;
+        grid-row: 1 / 3;
+        width: 160px;
+    }
+
+    #user-card-widget,
+    #booking-form {
+        padding: var(--largeSpacing);
+    }
+
+    #booking-form h3 {
+        font-size: 1.5em;
+    }
+
+    .user-filters p {
+        font-size: 1em;
+    }
+}
+
+@media screen and (min-width: 1024px) {
+    .user-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .user-list,
+    .filters {
+        max-width: 984px;
+    }
+
+    #user-card-widget {
+        grid-template-columns: 160px 1fr;
+        grid-template-rows: repeat(2, auto);
+    }
+
+    #user-card-widget section {
+        grid-column: 1 / 3;
+        grid-row: 2 / 3;
+    }
+
+    #user-card-widget h2 {
+        grid-column: 2 / 3;
+        grid-row: 1 / 2;
+
+    }
+
+    #user-info-widget {
+        flex-direction: row;
+        width: 984px;
+    }
+
+    #user-card-widget img {
+        border-radius: 100%;
+        grid-column: 1 / 2;
+        grid-row: 1 / 2;
+        height: auto;
+    }
+
+    #user-info-widget h2 {
+        font-size: 2em;
+        grid-column: 2 / 3;
+        grid-row: 1 / 2;
+        height: min-content;
+        margin: auto 0;
+    }
+
+
+
+    #user-card-widget,
+    #booking-form {
+        padding: var(--largeSpacing);
+        flex: 1;
+    }
+}
